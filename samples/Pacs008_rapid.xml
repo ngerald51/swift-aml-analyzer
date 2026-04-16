@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
+  <FIToFICstmrCdtTrf>
+    <GrpHdr>
+      <MsgId>MSG-RAPID-001</MsgId>
+      <CreDtTm>2024-04-15T10:00:00</CreDtTm>
+    </GrpHdr>
+    <CdtTrfTxInf>
+      <PmtId>
+        <TxId>TX-RAPID-001</TxId>
+      </PmtId>
+      <IntrBkSttlmAmt Ccy="USD">15000.00</IntrBkSttlmAmt>
+      <IntrBkSttlmDt>2024-04-15</IntrBkSttlmDt>
+      <Dbtr>
+        <Nm>Singapore Traders Pte</Nm>
+        <PstlAdr>
+          <AdrLine>1 Raffles Place</AdrLine>
+          <Ctry>SG</Ctry>
+        </PstlAdr>
+        <Id>
+          <OrgId>
+            <BICFI>TRADSG22</BICFI>
+          </OrgId>
+        </Id>
+      </Dbtr>
+      <DbtrAgt>
+        <FinInstnId>
+          <BICFI>DBSSSGSG</BICFI>
+          <Nm>DBS Bank Singapore</Nm>
+        </FinInstnId>
+      </DbtrAgt>
+      <IntrmyAgt1>
+        <FinInstnId>
+          <BICFI>CITIINBX</BICFI>
+          <Nm>Citibank India</Nm>
+        </FinInstnId>
+      </IntrmyAgt1>
+      <IntrmyAgt2>
+        <FinInstnId>
+          <BICFI>SCBLAEAD</BICFI>
+          <Nm>Standard Chartered Dubai</Nm>
+        </FinInstnId>
+      </IntrmyAgt2>
+      <IntrmyAgt3>
+        <FinInstnId>
+          <BICFI>SOGEFRPP</BICFI>
+          <Nm>Societe Generale Paris</Nm>
+        </FinInstnId>
+      </IntrmyAgt3>
+      <CdtrAgt>
+        <FinInstnId>
+          <BICFI>CHASGB2L</BICFI>
+          <Nm>Chase Bank London</Nm>
+        </FinInstnId>
+      </CdtrAgt>
+      <Cdtr>
+        <Nm>London Export Ltd</Nm>
+        <PstlAdr>
+          <AdrLine>10 Downing Street</AdrLine>
+          <Ctry>GB</Ctry>
+        </PstlAdr>
+        <Id>
+          <OrgId>
+            <BICFI>LONXGB22</BICFI>
+          </OrgId>
+        </Id>
+      </Cdtr>
+    </CdtTrfTxInf>
+  </FIToFICstmrCdtTrf>
+</Document>

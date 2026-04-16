@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.009.001.08"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:pacs.009.001.08 pacs.009.001.08.xsd">
+
+  <FICdtTrf>
+
+    <!-- ═══════════════════════════════════════════════
+         GROUP HEADER
+         ═══════════════════════════════════════════════ -->
+    <GrpHdr>
+      <MsgId>PACS009-20240416-000001</MsgId>
+      <CreDtTm>2024-04-16T10:30:00</CreDtTm>
+      <NbOfTxs>1</NbOfTxs>
+      <TtlIntrBkSttlmAmt Ccy="USD">250000.00</TtlIntrBkSttlmAmt>
+      <IntrBkSttlmDt>2024-04-16</IntrBkSttlmDt>
+      <SttlmInf>
+        <SttlmMtd>INDA</SttlmMtd>
+        <SttlmAcct>
+          <Id>
+            <Othr>
+              <Id>12345678</Id>
+            </Othr>
+          </Id>
+        </SttlmAcct>
+        <ClrSys>
+          <Cd>CHIPS</Cd>
+        </ClrSys>
+      </SttlmInf>
+      <InstgAgt>
+        <FinInstnId>
+          <BICFI>CHASUS33XXX</BICFI>
+          <Nm>JP MORGAN CHASE BANK NA</Nm>
+          <PstlAdr>
+            <Ctry>US</Ctry>
+            <AdrLine>270 Park Avenue</AdrLine>
+            <AdrLine>New York, NY 10017</AdrLine>
+          </PstlAdr>
+        </FinInstnId>
+      </InstgAgt>
+      <InstdAgt>
+        <FinInstnId>
+          <BICFI>BOFAUS3NXXX</BICFI>
+          <Nm>BANK OF AMERICA NA</Nm>
+          <PstlAdr>
+            <Ctry>US</Ctry>
+            <AdrLine>100 North Tryon Street</AdrLine>
+            <AdrLine>Charlotte, NC 28255</AdrLine>
+          </PstlAdr>
+        </FinInstnId>
+      </InstdAgt>
+    </GrpHdr>
+
+    <!-- ═══════════════════════════════════════════════
+         CREDIT TRANSFER TRANSACTION INFORMATION
+         ═══════════════════════════════════════════════ -->
+    <CdtTrfTxInf>
+
+      <!-- Payment Identification -->
+      <PmtId>
+        <InstrId>INSTR-20240416-001</InstrId>
+        <EndToEndId>E2E-20240416-ABC123</EndToEndId>
+        <TxId>TXN-20240416-XYZ789</TxId>
+        <UETR>8a562c67-d1f6-4e33-88d9-b0fb4c3df123</UETR>
+      </PmtId>
+
+      <!-- Payment Type Information -->
+      <PmtTpInf>
+        <InstrPrty>HIGH</InstrPrty>
+        <SvcLvl>
+          <Cd>URGP</Cd>
+        </SvcLvl>
+        <LclInstrm>
+          <Cd>SWIFT</Cd>
+        </LclInstrm>
+        <CtgyPurp>
+          <Cd>CORT</Cd>
+        </CtgyPurp>
+      </PmtTpInf>
+
+      <!-- Interbank Settlement Amount -->
+      <IntrBkSttlmAmt Ccy="USD">250000.00</IntrBkSttlmAmt>
+      <IntrBkSttlmDt>2024-04-16</IntrBkSttlmDt>
+
+      <!-- Settlement Priority -->
+      <SttlmPrty>HIGH</SttlmPrty>
+
+      <!-- Settlement Time Indication -->
+      <SttlmTmIndctn>
+        <DbtDtTm>2024-04-16T10:30:00</DbtDtTm>
+        <CdtDtTm>2024-04-16T10:35:00</CdtDtTm>
+      </SttlmTmIndctn>
+
+      <!-- Instructed Amount -->
+      <InstdAmt Ccy="USD">250000.00</InstdAmt>
+
+      <!-- Exchange Rate Information (if applicable) -->
+      <XchgRate>1.00</XchgRate>
+
+      <!-- Charge Bearer -->
+      <ChrgBr>SHAR</ChrgBr>
+
+      <!-- Charges Information -->
+      <ChrgsInf>
+        <Amt Ccy="USD">25.00</Amt>
+        <Agt>
+          <FinInstnId>
+            <BICFI>CHASUS33XXX</BICFI>
+          </FinInstnId>
+        </Agt>
+        <Tp>
+          <Cd>DEBT</Cd>
+        </Tp>
+      </ChrgsInf>
+
+      <!-- Instructing Agent (Sender Bank) -->
+      <InstgAgt>
+        <FinInstnId>
+          <BICFI>CHASUS33XXX</BICFI>
+          <Nm>JP MORGAN CHASE BANK NA</Nm>
+        </FinInstnId>
+      </InstgAgt>
+
+      <!-- Instructed Agent (Receiver Bank) -->
+      <InstdAgt>
+        <FinInstnId>
+          <BICFI>BOFAUS3NXXX</BICFI>
+          <Nm>BANK OF AMERICA NA</Nm>
+        </FinInstnId>
+      </InstdAgt>
+
+      <!-- Debtor Financial Institution (Ordering Institution) -->
+      <Dbtr>
+        <FinInstnId>
+          <BICFI>DEUTDEDBFRA</BICFI>
+          <Nm>DEUTSCHE BANK AG</Nm>
+          <PstlAdr>
+            <Ctry>DE</Ctry>
+            <AdrLine>Taunusanlage 12</AdrLine>
+            <AdrLine>60325 Frankfurt am Main</AdrLine>
+          </PstlAdr>
+        </FinInstnId>
+      </Dbtr>
+
+      <!-- Debtor Account -->
+      <DbtrAcct>
+        <Id>
+          <IBAN>DE89370400440532013000</IBAN>
+        </Id>
+        <Ccy>USD</Ccy>
+      </DbtrAcct>
+
+      <!-- Debtor Agent (Correspondent Bank for Debtor) -->
+      <DbtrAgt>
+        <FinInstnId>
+          <BICFI>CHASUS33XXX</BICFI>
+          <Nm>JP MORGAN CHASE BANK NA</Nm>
+          <ClrSysMmbId>
+            <ClrSysId>
+              <Cd>USABA</Cd>
+            </ClrSysId>
+            <MmbId>021000021</MmbId>
+          </ClrSysMmbId>
+        </FinInstnId>
+      </DbtrAgt>
+
+      <!-- Creditor Agent (Correspondent Bank for Creditor) -->
+      <CdtrAgt>
+        <FinInstnId>
+          <BICFI>BOFAUS3NXXX</BICFI>
+          <Nm>BANK OF AMERICA NA</Nm>
+          <ClrSysMmbId>
+            <ClrSysId>
+              <Cd>USABA</Cd>
+            </ClrSysId>
+            <MmbId>026009593</MmbId>
+          </ClrSysMmbId>
+        </FinInstnId>
+      </CdtrAgt>
+
+      <!-- Creditor Financial Institution (Beneficiary Institution) -->
+      <Cdtr>
+        <FinInstnId>
+          <BICFI>HSBCHKHHHKH</BICFI>
+          <Nm>HSBC HONG KONG</Nm>
+          <PstlAdr>
+            <Ctry>HK</Ctry>
+            <AdrLine>1 Queen's Road Central</AdrLine>
+            <AdrLine>Hong Kong</AdrLine>
+          </PstlAdr>
+        </FinInstnId>
+      </Cdtr>
+
+      <!-- Creditor Account -->
+      <CdtrAcct>
+        <Id>
+          <Othr>
+            <Id>HK12HSBC00123456789012</Id>
+            <SchmeNm>
+              <Cd>BBAN</Cd>
+            </SchmeNm>
+          </Othr>
+        </Id>
+        <Ccy>USD</Ccy>
+      </CdtrAcct>
+
+      <!-- Underlying Customer Credit Transfer (Optional - for cover payments) -->
+      <UndrlygCstmrCdtTrf>
+        <Dbtr>
+          <Nm>ACME CORPORATION</Nm>
+          <PstlAdr>
+            <Ctry>US</Ctry>
+            <AdrLine>500 Main Street</AdrLine>
+            <AdrLine>New York, NY 10001</AdrLine>
+          </PstlAdr>
+        </Dbtr>
+        <DbtrAcct>
+          <Id>
+            <IBAN>DE89370400440532013000</IBAN>
+          </Id>
+        </DbtrAcct>
+        <DbtrAgt>
+          <FinInstnId>
+            <BICFI>CHASUS33XXX</BICFI>
+          </FinInstnId>
+        </DbtrAgt>
+        <Cdtr>
+          <Nm>GLOBAL TRADING LTD</Nm>
+          <PstlAdr>
+            <Ctry>HK</Ctry>
+            <AdrLine>10 Commerce Road</AdrLine>
+            <AdrLine>Kowloon, Hong Kong</AdrLine>
+          </PstlAdr>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <Othr>
+              <Id>HK12HSBC00123456789012</Id>
+            </Othr>
+          </Id>
+        </CdtrAcct>
+        <CdtrAgt>
+          <FinInstnId>
+            <BICFI>HSBCHKHHHKH</BICFI>
+          </FinInstnId>
+        </CdtrAgt>
+        <RmtInf>
+          <Ustrd>Payment for Invoice INV-2024-00456 dated 2024-04-01</Ustrd>
+        </RmtInf>
+      </UndrlygCstmrCdtTrf>
+
+      <!-- Remittance Information -->
+      <RmtInf>
+        <Ustrd>Cover payment for SWIFT MT202COV - INV-2024-00456</Ustrd>
+        <Strd>
+          <RfrdDocInf>
+            <Tp>
+              <CdOrPrtry>
+                <Cd>CINV</Cd>
+              </CdOrPrtry>
+            </Tp>
+            <Nb>INV-2024-00456</Nb>
+            <RltdDt>
+              <Tp>
+                <Cd>INDA</Cd>
+              </Tp>
+              <Dt>2024-04-01</Dt>
+            </RltdDt>
+          </RfrdDocInf>
+          <RfrdDocAmt>
+            <DuePyblAmt Ccy="USD">250000.00</DuePyblAmt>
+          </RfrdDocAmt>
+        </Strd>
+      </RmtInf>
+
+    </CdtTrfTxInf>
+
+  </FICdtTrf>
+
+</Document>

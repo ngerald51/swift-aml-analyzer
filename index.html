@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn SWIFT & AML - Educational Transaction Analyzer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <h1>📚 Learn SWIFT & AML</h1>
+            <span class="subtitle">Educational Transaction Analysis Tool</span>
+        </div>
+        <div class="header-center">
+            <label class="upload-btn" for="file-upload" title="Upload SWIFT MT or ISO 20022 XML messages">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                Upload SWIFT Message
+            </label>
+            <input type="file" id="file-upload" accept=".txt,.xml,.fin,.swift" multiple hidden>
+            <button class="btn-secondary" id="load-samples-btn" title="Load example messages to learn from">
+                📖 Load Sample Messages
+            </button>
+        </div>
+        <div class="header-right">
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="topology" title="Visual view of transaction flow">🔍 Topology</button>
+                <button class="view-btn" data-view="list" title="List of all transactions">📋 List</button>
+                <button class="view-btn" data-view="learn" title="Learn about SWIFT and AML">🎓 Learn</button>
+            </div>
+            <button class="settings-btn" id="settings-toggle" title="Settings">⚙️</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="section">
+                <h3>📥 Messages Loaded</h3>
+                <div id="message-list" class="message-list">
+                    <p class="empty-state">Upload a SWIFT message or load samples to begin learning</p>
+                </div>
+                <div class="edu-tip" id="message-tip">
+                    💡 <strong>Tip:</strong> SWIFT messages follow ISO 20022 standards. Each message type has a specific purpose in the payment chain.
+                </div>
+            </div>
+            <div class="section">
+                <h3>🚨 AML Risk Summary</h3>
+                <div id="risk-summary" class="risk-summary">
+                    <div class="risk-item">
+                        <span class="risk-label">Total:</span>
+                        <span class="risk-value" id="total-count">0</span>
+                    </div>
+                    <div class="risk-item critical">
+                        <span class="risk-label">Critical:</span>
+                        <span class="risk-value" id="critical-count">0</span>
+                    </div>
+                    <div class="risk-item high">
+                        <span class="risk-label">High:</span>
+                        <span class="risk-value" id="high-count">0</span>
+                    </div>
+                    <div class="risk-item medium">
+                        <span class="risk-label">Medium:</span>
+                        <span class="risk-value" id="medium-count">0</span>
+                    </div>
+                    <div class="risk-item low">
+                        <span class="risk-label">Low:</span>
+                        <span class="risk-value" id="low-count">0</span>
+                    </div>
+                </div>
+                <div class="edu-tip" id="risk-tip">
+                    💡 <strong>What is AML?</strong> Anti-Money Laundering (AML) refers to laws and procedures designed to prevent criminals from disguising illegally obtained funds as legitimate income.
+                </div>
+            </div>
+            <div class="section" id="selected-details" style="display: none;">
+                <h3>🔍 Transaction Analysis</h3>
+                <div id="transaction-info" class="transaction-info"></div>
+                <div class="edu-explanation" id="transaction-explanation"></div>
+            </div>
+            <div class="section" id="learning-panel">
+                <h3>🎓 Current Lesson</h3>
+                <div id="lesson-content" class="lesson-content">
+                    <p>Upload a message to learn about its characteristics and risk factors.</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div id="topology-view" class="view active">
+                <div id="topology-graph" class="topology-graph">
+                    <div class="edu-overlay">
+                        <h3>Welcome to SWIFT & AML Education</h3>
+                        <p>Upload a SWIFT message file or load sample messages to see how financial transactions flow through the banking system.</p>
+                        <ul class="edu-list">
+                            <li>🔍 <strong>Topology View:</strong> Visual representation of payment flows</li>
+                            <li>📋 <strong>List View:</strong> Tabular view of transaction data</li>
+                            <li>🎓 <strong>Learn View:</strong> Educational content about SWIFT and AML</li>
+                        </ul>
+                        <p><strong>What you'll learn:</strong></p>
+                        <ul class="edu-list">
+                            <li>ISO 20022 message formats (pain.001, pacs.008, pacs.009)</li>
+                            <li>How money moves through the correspondent banking network</li>
+                            <li>AML red flags and suspicious activity patterns</li>
+                            <li>Risk assessment methodology in financial compliance</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="topology-legend" class="topology-legend">
+                    <h4>Understanding the Flow</h4>
+                    <div class="legend-item">
+                        <span class="legend-color source"></span>
+                        <div class="legend-info">
+                            <strong>Source (Debtor)</strong>
+                            <small>The entity initiating the payment</small>
+                        </div>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color intermediary"></span>
+                        <div class="legend-info">
+                            <strong>Intermediary</strong>
+                            <small>Banks routing the payment (correspondent banks)</small>
+                        </div>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color beneficiary"></span>
+                        <div class="legend-info">
+                            <strong>Beneficiary (Creditor)</strong>
+                            <small>The entity receiving the payment</small>
+                        </div>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-line high-risk"></span>
+                        <div class="legend-info">
+                            <strong>High Risk Path</strong>
+                            <small>Requires enhanced due diligence</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="list-view" class="view">
+                <div class="edu-header">
+                    <h3>Transaction List View</h3>
+                    <p>This view shows all parsed SWIFT messages in a tabular format. Click any row to analyze that transaction.</p>
+                </div>
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>Message Type</th>
+                            <th>Amount</th>
+                            <th>Source</th>
+                            <th>Beneficiary</th>
+                            <th>Risk Score</th>
+                            <th>Risk Flags</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transaction-table-body"></tbody>
+                </table>
+            </div>
+
+            <div id="learn-view" class="view">
+                <div class="learn-container">
+                    <div class="learn-section">
+                        <h2>📚 Understanding SWIFT Messages</h2>
+                        <div class="learn-card">
+                            <h3>What is SWIFT?</h3>
+                            <p>SWIFT (Society for Worldwide Interbank Financial Telecommunication) is a secure messaging network that enables financial institutions worldwide to send and receive standardized financial transaction messages.</p>
+                            <p><strong>Key Facts:</strong></p>
+                            <ul>
+                                <li>Founded in 1973, headquartered in Belgium</li>
+                                <li>Connects over 11,000 financial institutions</li>
+                                <li>Messages are standardized and secure</li>
+                                <li>Does not hold accounts or transfer funds - only carries messages</li>
+                            </ul>
+                        </div>
+
+                        <div class="learn-card">
+                            <h3>ISO 20022 Message Types</h3>
+                            <p>ISO 20022 is the international standard for financial messaging. Here are common message types:</p>
+                            <div class="message-types-grid">
+                                <div class="msg-type-card">
+                                    <h4>pain.001</h4>
+                                    <p><strong>Customer Credit Transfer Initiation</strong></p>
+                                    <p>Used when a customer initiates a payment to another party. Contains debtor (payer), creditor (payee), and amount information.</p>
+                                    <span class="use-case">💡 Use Case: Corporate payroll, supplier payments</span>
+                                </div>
+                                <div class="msg-type-card">
+                                    <h4>pacs.008</h4>
+                                    <p><strong>FI to FI Customer Credit Transfer</strong></p>
+                                    <p>Sent between financial institutions to move customer funds. Includes settlement details and intermediary banks.</p>
+                                    <span class="use-case">💡 Use Case: International wire transfers</span>
+                                </div>
+                                <div class="msg-type-card">
+                                    <h4>pacs.009</h4>
+                                    <p><strong>Financial Institution Credit Transfer</strong></p>
+                                    <p>Used when banks transfer funds between themselves (nostro/vostro account settlements).</p>
+                                    <span class="use-case">💡 Use Case: Interbank settlements</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="learn-section">
+                        <h2>🚨 Understanding AML Risk</h2>
+                        <div class="learn-card">
+                            <h3>What is Money Laundering?</h3>
+                            <p>Money laundering is the process of making illegally-gained proceeds ("dirty money") appear legal ("clean"). It typically involves three stages:</p>
+                            <ol>
+                                <li><strong>Placement:</strong> Introducing dirty cash into the financial system</li>
+                                <li><strong>Layering:</strong> Complex webs of transactions to obscure the source</li>
+                                <li><strong>Integration:</strong> Making the money available as legitimate funds</li>
+                            </ol>
+                        </div>
+
+                        <div class="learn-card">
+                            <h3>Common AML Red Flags</h3>
+                            <div class="risk-flags-list">
+                                <div class="risk-flag-item critical">
+                                    <h4>🚨 Sanctioned Jurisdictions</h4>
+                                    <p>Transactions involving countries under international sanctions (e.g., Iran, North Korea, Syria). These require immediate compliance attention.</p>
+                                </div>
+                                <div class="risk-flag-item high">
+                                    <h4>⚠️ Structuring (Smurfing)</h4>
+                                    <p>Breaking large transactions into smaller amounts to evade reporting thresholds. Example: Multiple $9,999 transfers to avoid the $10,000 reporting limit.</p>
+                                </div>
+                                <div class="risk-flag-item high">
+                                    <h4>🌍 Rapid Movement</h4>
+                                    <p>Funds moving through multiple jurisdictions quickly without clear commercial purpose. Often indicates layering in money laundering.</p>
+                                </div>
+                                <div class="risk-flag-item medium">
+                                    <h4>🔄 Round-Tripping</h4>
+                                    <p>Funds leaving a country and returning through complex routes, potentially to disguise origin or evade taxes.</p>
+                                </div>
+                                <div class="risk-flag-item medium">
+                                    <h4>🏛️ Nested Intermediaries</h4>
+                                    <p>Excessive layers of correspondent banks between source and destination. Normal transactions typically use 1-2 intermediaries.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="learn-section">
+                        <h2>🧮 Risk Scoring Methodology</h2>
+                        <div class="learn-card">
+                            <p>Our analyzer uses a weighted scoring system based on industry-standard AML risk factors:</p>
+                            <table class="scoring-table">
+                                <thead>
+                                    <tr>
+                                        <th>Risk Factor</th>
+                                        <th>Base Weight</th>
+                                        <th>Severity Multiplier</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Structuring</td>
+                                        <td>30 points</td>
+                                        <td>High (1.5x)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sanctioned Jurisdiction</td>
+                                        <td>50 points</td>
+                                        <td>Critical (2x)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Rapid Movement</td>
+                                        <td>25 points</td>
+                                        <td>High (1.5x)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Round-Tripping</td>
+                                        <td>35 points</td>
+                                        <td>Critical (2x)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nested Intermediaries</td>
+                                        <td>15 points</td>
+                                        <td>Medium (1x)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="scoring-note"><strong>Risk Levels:</strong> 0-19 = Minimal | 20-39 = Low | 40-59 = Medium | 60-79 = High | 80+ = Critical</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="raw-view" class="view">
+                <div class="edu-header">
+                    <h3>Raw Message Content</h3>
+                    <p>View the original SWIFT message format. For MT messages, this shows the raw text. For MX messages, this shows the XML content.</p>
+                </div>
+                <pre id="raw-content" class="raw-content">Select a transaction to view its raw content</pre>
+            </div>
+
+            <div id="risk-panel" class="risk-panel">
+                <div class="risk-header">
+                    <div class="risk-title">
+                        <span class="risk-score" id="risk-score">--</span>
+                        <span class="risk-level" id="risk-level">No Selection</span>
+                    </div>
+                    <button class="btn-info" id="explain-risk-btn">❓ Explain Risk</button>
+                </div>
+                <div class="risk-flags" id="risk-flags"></div>
+                <div id="risk-explanation" class="risk-explanation hidden">
+                    <p>Click "Explain Risk" to see a detailed breakdown of risk factors for this transaction.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-btn" id="close-settings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="compression-toggle">
+                        <span class="toggle-slider"></span>
+                        Enable localStorage compression
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>Structuring Threshold:</label>
+                    <input type="number" id="structuring-threshold" value="10000" min="1000" step="1000">
+                </div>
+                <div class="setting-item">
+                    <label>High-Risk Countries (comma-separated):</label>
+                    <textarea id="high-risk-countries" rows="3">IR,KP,AF,SY,MM,BY,RU</textarea>
+                </div>
+                <div class="setting-item">
+                    <button id="export-data" class="btn">Export All Data</button>
+                    <button id="clear-data" class="btn btn-danger">Clear All Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tooltip" class="tooltip hidden"></div>
+
+    <script type="module">
+        import { App } from './js/app.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            window.app = new App();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,597 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║  SWIFT ISO 20022 – pacs.008.001.08                                  ║
+  ║  FI To FI Customer Credit Transfer (equivalent to MT103)            ║
+  ║                                                                      ║
+  ║  Scenario:                                                           ║
+  ║    Ordering Customer : MERIDIAN EXPORTS PTE LTD  (Singapore)        ║
+  ║    Ordering Bank     : DBS BANK LTD              (Singapore)        ║
+  ║    Intermediary Bank : JP MORGAN CHASE BANK NA   (USA)              ║
+  ║    Beneficiary Bank  : BARCLAYS BANK PLC         (UK)               ║
+  ║    Beneficiary       : OXFORD GLOBAL TRADING LTD (UK)               ║
+  ║    Amount            : USD 98,750.50                                 ║
+  ║    Purpose           : Trade Invoice Settlement                      ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+-->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08 pacs.008.001.08.xsd">
+
+  <FIToFICstmrCdtTrf>
+
+    <!-- ╔══════════════════════════════════════════════════════════════╗
+         ║  BLOCK 1 – GROUP HEADER                                     ║
+         ╚══════════════════════════════════════════════════════════════╝ -->
+    <GrpHdr>
+      <MsgId>MT103-DBS-20240416-000042</MsgId>
+      <CreDtTm>2024-04-16T08:45:00+08:00</CreDtTm>
+      <NbOfTxs>1</NbOfTxs>
+      <TtlIntrBkSttlmAmt Ccy="USD">98750.50</TtlIntrBkSttlmAmt>
+      <IntrBkSttlmDt>2024-04-16</IntrBkSttlmDt>
+
+      <!-- Settlement Instructions (nested: method → account → clearing system → agent) -->
+      <SttlmInf>
+        <SttlmMtd>INDA</SttlmMtd>
+        <SttlmAcct>
+          <Id>
+            <Othr>
+              <Id>400813022</Id>
+              <SchmeNm>
+                <Cd>BBAN</Cd>
+              </SchmeNm>
+            </Othr>
+          </Id>
+          <Tp>
+            <Cd>CACC</Cd>
+          </Tp>
+          <Ccy>USD</Ccy>
+          <Nm>DBS NOSTRO USD ACCOUNT</Nm>
+        </SttlmAcct>
+        <ClrSys>
+          <Cd>CHIPS</Cd>
+        </ClrSys>
+        <InstgRmbrsmntAgt>
+          <FinInstnId>
+            <BICFI>DBSSSGSGXXX</BICFI>
+            <Nm>DBS BANK LTD</Nm>
+            <PstlAdr>
+              <Ctry>SG</Ctry>
+              <AdrLine>12 Marina Boulevard</AdrLine>
+              <AdrLine>DBS Asia Central, Marina Bay Financial Centre</AdrLine>
+              <AdrLine>Singapore 018982</AdrLine>
+            </PstlAdr>
+          </FinInstnId>
+        </InstgRmbrsmntAgt>
+        <InstdRmbrsmntAgt>
+          <FinInstnId>
+            <BICFI>CHASUS33XXX</BICFI>
+            <Nm>JP MORGAN CHASE BANK NA</Nm>
+            <PstlAdr>
+              <Ctry>US</Ctry>
+              <AdrLine>270 Park Avenue</AdrLine>
+              <AdrLine>New York, NY 10017</AdrLine>
+            </PstlAdr>
+          </FinInstnId>
+        </InstdRmbrsmntAgt>
+      </SttlmInf>
+
+      <!-- Instructing Agent -->
+      <InstgAgt>
+        <FinInstnId>
+          <BICFI>DBSSSGSGXXX</BICFI>
+          <Nm>DBS BANK LTD</Nm>
+          <ClrSysMmbId>
+            <ClrSysId>
+              <Cd>SGFAST</Cd>
+            </ClrSysId>
+            <MmbId>DBS001</MmbId>
+          </ClrSysMmbId>
+        </FinInstnId>
+      </InstgAgt>
+
+      <!-- Instructed Agent -->
+      <InstdAgt>
+        <FinInstnId>
+          <BICFI>BARCGB22XXX</BICFI>
+          <Nm>BARCLAYS BANK PLC</Nm>
+          <ClrSysMmbId>
+            <ClrSysId>
+              <Cd>GBSC</Cd>
+            </ClrSysId>
+            <MmbId>20-32-53</MmbId>
+          </ClrSysMmbId>
+        </FinInstnId>
+      </InstdAgt>
+    </GrpHdr>
+
+    <!-- ╔══════════════════════════════════════════════════════════════╗
+         ║  BLOCK 2 – CREDIT TRANSFER TRANSACTION INFORMATION          ║
+         ╚══════════════════════════════════════════════════════════════╝ -->
+    <CdtTrfTxInf>
+
+      <!-- ── 2.1  Payment Identification (deeply nested IDs) ────────── -->
+      <PmtId>
+        <InstrId>DBS-INSTR-20240416-042</InstrId>
+        <EndToEndId>MERIDIAN-E2E-INV2024-0391</EndToEndId>
+        <TxId>TXN-PACS008-20240416-042</TxId>
+        <UETR>f47ac10b-58cc-4372-a567-0e02b2c3d479</UETR>
+        <ClrSysTxId>CHIPS-20240416-0042789</ClrSysTxId>
+      </PmtId>
+
+      <!-- ── 2.2  Payment Type Information (nested service & category) ─ -->
+      <PmtTpInf>
+        <InstrPrty>NORM</InstrPrty>
+        <ClrChanl>RTGS</ClrChanl>
+        <SvcLvl>
+          <Cd>SEPA</Cd>
+        </SvcLvl>
+        <LclInstrm>
+          <Cd>SWIFT</Cd>
+        </LclInstrm>
+        <SeqTp>FRST</SeqTp>
+        <CtgyPurp>
+          <Cd>TRAD</Cd>
+        </CtgyPurp>
+      </PmtTpInf>
+
+      <!-- ── 2.3  Amounts ─────────────────────────────────────────────── -->
+      <IntrBkSttlmAmt Ccy="USD">98750.50</IntrBkSttlmAmt>
+      <IntrBkSttlmDt>2024-04-16</IntrBkSttlmDt>
+      <InstdAmt Ccy="GBP">78200.00</InstdAmt>
+
+      <!-- ── 2.4  Exchange Rate Detail ────────────────────────────────── -->
+      <XchgRateInf>
+        <XchgRate>1.2628</XchgRate>
+        <RateTp>AGRD</RateTp>
+        <CtrctId>FX-DBS-20240415-0099</CtrctId>
+      </XchgRateInf>
+
+      <!-- ── 2.5  Charge Bearer & Charges ──────────────────────────────── -->
+      <ChrgBr>SHAR</ChrgBr>
+
+      <!-- Sender charges (DBS) -->
+      <ChrgsInf>
+        <Amt Ccy="USD">30.00</Amt>
+        <Agt>
+          <FinInstnId>
+            <BICFI>DBSSSGSGXXX</BICFI>
+            <Nm>DBS BANK LTD</Nm>
+          </FinInstnId>
+        </Agt>
+        <Tp>
+          <Cd>DEBT</Cd>
+        </Tp>
+      </ChrgsInf>
+
+      <!-- Intermediary charges (JP Morgan) -->
+      <ChrgsInf>
+        <Amt Ccy="USD">15.00</Amt>
+        <Agt>
+          <FinInstnId>
+            <BICFI>CHASUS33XXX</BICFI>
+            <Nm>JP MORGAN CHASE BANK NA</Nm>
+          </FinInstnId>
+        </Agt>
+        <Tp>
+          <Cd>CRED</Cd>
+        </Tp>
+      </ChrgsInf>
+
+      <!-- ── 2.6  Debtor (Ordering Customer – MERIDIAN EXPORTS) ─────── -->
+      <Dbtr>
+        <Nm>MERIDIAN EXPORTS PTE LTD</Nm>
+        <PstlAdr>
+          <AdrTp>
+            <Cd>BIZZ</Cd>
+          </AdrTp>
+          <Dept>Finance &amp; Treasury</Dept>
+          <SubDept>Payments Operations</SubDept>
+          <StrtNm>Robinson Road</StrtNm>
+          <BldgNb>80</BldgNb>
+          <BldgNm>Singapore Land Tower</BldgNm>
+          <Flr>18</Flr>
+          <PstCd>068898</PstCd>
+          <TwnNm>Singapore</TwnNm>
+          <Ctry>SG</Ctry>
+        </PstlAdr>
+        <Id>
+          <OrgId>
+            <LEI>254900OPPU84GM83MG36</LEI>
+            <Othr>
+              <Id>SG201912345A</Id>
+              <SchmeNm>
+                <Cd>TXID</Cd>
+              </SchmeNm>
+              <Issr>ACRA Singapore</Issr>
+            </Othr>
+          </OrgId>
+        </Id>
+        <CtryOfRes>SG</CtryOfRes>
+        <CtctDtls>
+          <NmPrfx>Mr</NmPrfx>
+          <Nm>James Tan</Nm>
+          <PhneNb>+6562218800</PhneNb>
+          <EmailAdr>james.tan@meridianexports.com.sg</EmailAdr>
+          <Othr>
+            <ChanlTp>MOBI</ChanlTp>
+            <Id>+6591234567</Id>
+          </Othr>
+        </CtctDtls>
+      </Dbtr>
+
+      <!-- ── 2.7  Debtor Account ────────────────────────────────────── -->
+      <DbtrAcct>
+        <Id>
+          <Othr>
+            <Id>0720123456001</Id>
+            <SchmeNm>
+              <Cd>BBAN</Cd>
+            </SchmeNm>
+          </Othr>
+        </Id>
+        <Tp>
+          <Cd>CACC</Cd>
+        </Tp>
+        <Ccy>USD</Ccy>
+        <Nm>MERIDIAN EXPORTS PTE LTD - USD OPERATING ACCOUNT</Nm>
+        <Prxy>
+          <Tp>
+            <Cd>EMAL</Cd>
+          </Tp>
+          <Id>finance@meridianexports.com.sg</Id>
+        </Prxy>
+      </DbtrAcct>
+
+      <!-- ── 2.8  Debtor Agent (DBS Bank Singapore) ─────────────────── -->
+      <DbtrAgt>
+        <FinInstnId>
+          <BICFI>DBSSSGSGXXX</BICFI>
+          <Nm>DBS BANK LTD</Nm>
+          <ClrSysMmbId>
+            <ClrSysId>
+              <Cd>SGFAST</Cd>
+            </ClrSysId>
+            <MmbId>DBS001</MmbId>
+          </ClrSysMmbId>
+          <PstlAdr>
+            <Ctry>SG</Ctry>
+            <AdrLine>12 Marina Boulevard, Marina Bay Financial Centre</AdrLine>
+            <AdrLine>Singapore 018982</AdrLine>
+          </PstlAdr>
+        </FinInstnId>
+        <BrnchId>
+          <Id>DBS-MARINA-01</Id>
+          <Nm>DBS Marina Bay Branch</Nm>
+          <PstlAdr>
+            <Ctry>SG</Ctry>
+            <AdrLine>12 Marina Boulevard</AdrLine>
+            <AdrLine>Singapore 018982</AdrLine>
+          </PstlAdr>
+        </BrnchId>
+      </DbtrAgt>
+
+      <!-- ── 2.9  Intermediary Agent (JP Morgan Chase – USD Correspondent) -->
+      <IntrmyAgt1>
+        <FinInstnId>
+          <BICFI>CHASUS33XXX</BICFI>
+          <Nm>JP MORGAN CHASE BANK NA</Nm>
+          <ClrSysMmbId>
+            <ClrSysId>
+              <Cd>USABA</Cd>
+            </ClrSysId>
+            <MmbId>021000021</MmbId>
+          </ClrSysMmbId>
+          <PstlAdr>
+            <Ctry>US</Ctry>
+            <AdrLine>270 Park Avenue</AdrLine>
+            <AdrLine>New York, NY 10017</AdrLine>
+          </PstlAdr>
+        </FinInstnId>
+      </IntrmyAgt1>
+
+      <!-- Intermediary Agent 1 Account -->
+      <IntrmyAgt1Acct>
+        <Id>
+          <Othr>
+            <Id>400813022</Id>
+            <SchmeNm>
+              <Cd>BBAN</Cd>
+            </SchmeNm>
+          </Othr>
+        </Id>
+        <Tp>
+          <Cd>NREX</Cd>
+        </Tp>
+        <Ccy>USD</Ccy>
+        <Nm>DBS NOSTRO ACCOUNT AT JPMORGAN</Nm>
+      </IntrmyAgt1Acct>
+
+      <!-- ── 2.10  Creditor Agent (Barclays Bank UK) ───────────────── -->
+      <CdtrAgt>
+        <FinInstnId>
+          <BICFI>BARCGB22XXX</BICFI>
+          <Nm>BARCLAYS BANK PLC</Nm>
+          <ClrSysMmbId>
+            <ClrSysId>
+              <Cd>GBSC</Cd>
+            </ClrSysId>
+            <MmbId>20-32-53</MmbId>
+          </ClrSysMmbId>
+          <PstlAdr>
+            <Ctry>GB</Ctry>
+            <AdrLine>1 Churchill Place</AdrLine>
+            <AdrLine>Canary Wharf, London E14 5HP</AdrLine>
+          </PstlAdr>
+        </FinInstnId>
+        <BrnchId>
+          <Id>BARC-CANARY-01</Id>
+          <Nm>Barclays Canary Wharf Branch</Nm>
+        </BrnchId>
+      </CdtrAgt>
+
+      <!-- Creditor Agent Account -->
+      <CdtrAgtAcct>
+        <Id>
+          <Othr>
+            <Id>GBP-NOSTRO-JPMC-001</Id>
+            <SchmeNm>
+              <Cd>BBAN</Cd>
+            </SchmeNm>
+          </Othr>
+        </Id>
+        <Ccy>GBP</Ccy>
+        <Nm>BARCLAYS NOSTRO ACCOUNT AT JPMORGAN</Nm>
+      </CdtrAgtAcct>
+
+      <!-- ── 2.11  Creditor (Beneficiary – OXFORD GLOBAL TRADING) ──── -->
+      <Cdtr>
+        <Nm>OXFORD GLOBAL TRADING LTD</Nm>
+        <PstlAdr>
+          <AdrTp>
+            <Cd>BIZZ</Cd>
+          </AdrTp>
+          <Dept>Accounts Receivable</Dept>
+          <SubDept>International Settlements</SubDept>
+          <StrtNm>High Street</StrtNm>
+          <BldgNb>42</BldgNb>
+          <BldgNm>Oxford Business Centre</BldgNm>
+          <PstCd>OX1 4BH</PstCd>
+          <TwnNm>Oxford</TwnNm>
+          <CtrySubDvsn>Oxfordshire</CtrySubDvsn>
+          <Ctry>GB</Ctry>
+        </PstlAdr>
+        <Id>
+          <OrgId>
+            <LEI>213800AQKZEENBL2MG37</LEI>
+            <Othr>
+              <Id>GB87654321</Id>
+              <SchmeNm>
+                <Cd>TXID</Cd>
+              </SchmeNm>
+              <Issr>HMRC</Issr>
+            </Othr>
+          </OrgId>
+        </Id>
+        <CtryOfRes>GB</CtryOfRes>
+        <CtctDtls>
+          <NmPrfx>Ms</NmPrfx>
+          <Nm>Sarah Whitfield</Nm>
+          <PhneNb>+441865123456</PhneNb>
+          <EmailAdr>s.whitfield@oxfordglobal.co.uk</EmailAdr>
+        </CtctDtls>
+      </Cdtr>
+
+      <!-- ── 2.12  Creditor Account ─────────────────────────────────── -->
+      <CdtrAcct>
+        <Id>
+          <IBAN>GB29BARC20325353019268</IBAN>
+        </Id>
+        <Tp>
+          <Cd>CACC</Cd>
+        </Tp>
+        <Ccy>GBP</Ccy>
+        <Nm>OXFORD GLOBAL TRADING LTD - GBP CURRENT ACCOUNT</Nm>
+        <Prxy>
+          <Tp>
+            <Cd>PHON</Cd>
+          </Tp>
+          <Id>+441865123456</Id>
+        </Prxy>
+      </CdtrAcct>
+
+      <!-- ── 2.13  Ultimate Debtor (Parent Company of Meridian) ──────── -->
+      <UltmtDbtr>
+        <Nm>MERIDIAN GROUP HOLDINGS PTE LTD</Nm>
+        <PstlAdr>
+          <Ctry>SG</Ctry>
+          <AdrLine>80 Robinson Road, #18-00</AdrLine>
+          <AdrLine>Singapore 068898</AdrLine>
+        </PstlAdr>
+        <Id>
+          <OrgId>
+            <LEI>254900AAAA84GM83MG99</LEI>
+          </OrgId>
+        </Id>
+      </UltmtDbtr>
+
+      <!-- ── 2.14  Ultimate Creditor (End Beneficiary) ──────────────── -->
+      <UltmtCdtr>
+        <Nm>OXFORD UNIVERSITY ENDOWMENT FUND</Nm>
+        <PstlAdr>
+          <Ctry>GB</Ctry>
+          <AdrLine>University Offices, Wellington Square</AdrLine>
+          <AdrLine>Oxford OX1 2JD</AdrLine>
+        </PstlAdr>
+        <Id>
+          <OrgId>
+            <Othr>
+              <Id>CHARITYNO-1140894</Id>
+              <SchmeNm>
+                <Cd>COID</Cd>
+              </SchmeNm>
+              <Issr>Charity Commission England &amp; Wales</Issr>
+            </Othr>
+          </OrgId>
+        </Id>
+      </UltmtCdtr>
+
+      <!-- ── 2.15  Instruction For Creditor Agent ──────────────────── -->
+      <InstrForCdtrAgt>
+        <Cd>CHQB</Cd>
+        <InstrInf>BENEFICIARY ACCOUNT TO BE CREDITED SAME DAY VALUE 16/04/2024</InstrInf>
+      </InstrForCdtrAgt>
+
+      <InstrForNxtAgt>
+        <Cd>PHOB</Cd>
+        <InstrInf>PLEASE ADVISE BENEFICIARY BY PHONE UPON CREDIT</InstrInf>
+      </InstrForNxtAgt>
+
+      <!-- ── 2.16  Purpose of Payment ───────────────────────────────── -->
+      <Purp>
+        <Cd>TRAD</Cd>
+      </Purp>
+
+      <!-- ── 2.17  Regulatory Reporting ────────────────────────────── -->
+      <RgltryRptg>
+        <DbtCdtRptgInd>DEBT</DbtCdtRptgInd>
+        <Authrty>
+          <Nm>Monetary Authority of Singapore</Nm>
+          <Ctry>SG</Ctry>
+        </Authrty>
+        <Dtls>
+          <Tp>CROSS-BORDER TRADE PAYMENT</Tp>
+          <Dt>2024-04-16</Dt>
+          <Ctry>SG</Ctry>
+          <Cd>T08</Cd>
+          <Amt Ccy="USD">98750.50</Amt>
+          <Inf>Trade invoice settlement for export of manufactured goods - HS Code 8471.30</Inf>
+        </Dtls>
+      </RgltryRptg>
+
+      <!-- ── 2.18  Tax Information ──────────────────────────────────── -->
+      <Tax>
+        <Cdtr>
+          <TaxId>GB87654321</TaxId>
+          <RegnId>VAT-GB987654321</RegnId>
+          <TaxTp>VAT</TaxTp>
+        </Cdtr>
+        <Dbtr>
+          <TaxId>SG201912345A</TaxId>
+          <RegnId>GST-SG201912345A</RegnId>
+          <TaxTp>GST</TaxTp>
+        </Dbtr>
+        <AdmstnZone>GB</AdmstnZone>
+        <RefNb>TAX-REF-2024-0391</RefNb>
+        <Dt>2024-04-16</Dt>
+        <TtlTaxblBaseAmt Ccy="GBP">78200.00</TtlTaxblBaseAmt>
+        <TtlTaxAmt Ccy="GBP">0.00</TtlTaxAmt>
+        <Rcrd>
+          <Tp>ZERO-RATED</Tp>
+          <Ctgy>G</Ctgy>
+          <CtgyDtls>Export of goods – zero-rated VAT</CtgyDtls>
+          <DbtrSts>EXEMPT</DbtrSts>
+          <CertId>EXPORT-CERT-SG-20240391</CertId>
+        </Rcrd>
+      </Tax>
+
+      <!-- ── 2.19  Remittance Information (Structured + Unstructured) ── -->
+      <RmtInf>
+        <!-- Unstructured reference -->
+        <Ustrd>Payment for Invoice INV-2024-0391 and INV-2024-0392 / PO OXGT-2024-0088 / Trade Finance Ref DBS-TF-20240088</Ustrd>
+
+        <!-- Structured remittance – Invoice 1 -->
+        <Strd>
+          <RfrdDocInf>
+            <Tp>
+              <CdOrPrtry>
+                <Cd>CINV</Cd>
+              </CdOrPrtry>
+              <Issr>MERIDIAN EXPORTS PTE LTD</Issr>
+            </Tp>
+            <Nb>INV-2024-0391</Nb>
+            <RltdDt>
+              <Tp>
+                <Cd>INDA</Cd>
+              </Tp>
+              <Dt>2024-03-15</Dt>
+            </RltdDt>
+          </RfrdDocInf>
+          <RfrdDocAmt>
+            <DuePyblAmt Ccy="USD">60000.00</DuePyblAmt>
+            <DscntApldAmt Tp="PREM" Ccy="USD">500.00</DscntApldAmt>
+            <AdjstmntAmtAndRsn>
+              <Amt Ccy="USD">250.00</Amt>
+              <CdtDbtInd>CRDT</CdtDbtInd>
+              <Rsn>Early payment discount 0.5%</Rsn>
+            </AdjstmntAmtAndRsn>
+            <RmtdAmt Ccy="USD">59250.00</RmtdAmt>
+          </RfrdDocAmt>
+          <CdtrRefInf>
+            <Tp>
+              <CdOrPrtry>
+                <Cd>SCOR</Cd>
+              </CdOrPrtry>
+              <Issr>OXFORD GLOBAL TRADING LTD</Issr>
+            </Tp>
+            <Ref>OXGT-2024-0088-A</Ref>
+          </CdtrRefInf>
+          <Invcr>
+            <Nm>MERIDIAN EXPORTS PTE LTD</Nm>
+          </Invcr>
+          <Invcee>
+            <Nm>OXFORD GLOBAL TRADING LTD</Nm>
+          </Invcee>
+          <AddtlRmtInf>Electronic components – batch shipment 1 of 2 (BL No. SGOXF20240391)</AddtlRmtInf>
+        </Strd>
+
+        <!-- Structured remittance – Invoice 2 -->
+        <Strd>
+          <RfrdDocInf>
+            <Tp>
+              <CdOrPrtry>
+                <Cd>CINV</Cd>
+              </CdOrPrtry>
+              <Issr>MERIDIAN EXPORTS PTE LTD</Issr>
+            </Tp>
+            <Nb>INV-2024-0392</Nb>
+            <RltdDt>
+              <Tp>
+                <Cd>INDA</Cd>
+              </Tp>
+              <Dt>2024-03-22</Dt>
+            </RltdDt>
+          </RfrdDocInf>
+          <RfrdDocAmt>
+            <DuePyblAmt Ccy="USD">39750.50</DuePyblAmt>
+            <RmtdAmt Ccy="USD">39500.50</RmtdAmt>
+            <AdjstmntAmtAndRsn>
+              <Amt Ccy="USD">250.00</Amt>
+              <CdtDbtInd>CRDT</CdtDbtInd>
+              <Rsn>Damaged goods credit note CN-2024-0012</Rsn>
+            </AdjstmntAmtAndRsn>
+          </RfrdDocAmt>
+          <CdtrRefInf>
+            <Tp>
+              <CdOrPrtry>
+                <Cd>SCOR</Cd>
+              </CdOrPrtry>
+              <Issr>OXFORD GLOBAL TRADING LTD</Issr>
+            </Tp>
+            <Ref>OXGT-2024-0088-B</Ref>
+          </CdtrRefInf>
+          <Invcr>
+            <Nm>MERIDIAN EXPORTS PTE LTD</Nm>
+          </Invcr>
+          <Invcee>
+            <Nm>OXFORD GLOBAL TRADING LTD</Nm>
+          </Invcee>
+          <AddtlRmtInf>Electronic components – batch shipment 2 of 2 (BL No. SGOXF20240392) / Freight terms CIF London</AddtlRmtInf>
+        </Strd>
+      </RmtInf>
+
+    </CdtTrfTxInf>
+
+  </FIToFICstmrCdtTrf>
+
+</Document>

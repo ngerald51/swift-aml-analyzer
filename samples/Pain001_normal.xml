@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09">
+  <CstmrCdtTrfInitn>
+    <GrpHdr>
+      <MsgId>MSG-PAIN-001-20240415</MsgId>
+      <CreDtTm>2024-04-15T10:30:00</CreDtTm>
+      <NbOfTxs>1</NbOfTxs>
+      <CtrlSum>25000.00</CtrlSum>
+      <InitgPty>
+        <Nm>ACME Corporation</Nm>
+        <Id>
+          <OrgId>
+            <BICFI>ACMEUS33</BICFI>
+          </OrgId>
+        </Id>
+      </InitgPty>
+    </GrpHdr>
+    <PmtInf>
+      <PmtInfId>PMT-INFO-001</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <ReqdExctnDt>2024-04-16</ReqdExctnDt>
+      <Dbtr>
+        <Nm>ACME Corporation</Nm>
+        <PstlAdr>
+          <AdrLine>123 Main Street</AdrLine>
+          <AdrLine>New York NY 10001</AdrLine>
+          <Ctry>US</Ctry>
+        </PstlAdr>
+        <Id>
+          <OrgId>
+            <BICFI>ACMEUS33</BICFI>
+          </OrgId>
+        </Id>
+      </Dbtr>
+      <DbtrAcct>
+        <Id>
+          <Othr>
+            <Id>123456789</Id>
+          </Othr>
+        </Id>
+      </DbtrAcct>
+      <DbtrAgt>
+        <FinInstnId>
+          <BICFI>BANKUS33</BICFI>
+          <Nm>Bank of America</Nm>
+        </FinInstnId>
+      </DbtrAgt>
+      <CdtTrfTxInf>
+        <Amt>
+          <InstdAmt Ccy="USD">25000.00</InstdAmt>
+        </Amt>
+        <Cdtr>
+          <Nm>Global Trading Ltd</Nm>
+          <PstlAdr>
+            <AdrLine>45 Lombard Street</AdrLine>
+            <AdrLine>London EC3V 9AA</AdrLine>
+            <Ctry>GB</Ctry>
+          </PstlAdr>
+          <Id>
+            <OrgId>
+              <BICFI>GTRDGB22</BICFI>
+            </OrgId>
+          </Id>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <Othr>
+              <Id>987654321</Id>
+            </Othr>
+          </Id>
+        </CdtrAcct>
+        <CdtrAgt>
+          <FinInstnId>
+            <BICFI>BANKGB22</BICFI>
+            <Nm>Bank of London</Nm>
+          </FinInstnId>
+        </CdtrAgt>
+        <RmtInf>
+          <Ustrd>Invoice 2024-001</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+    </PmtInf>
+  </CstmrCdtTrfInitn>
+</Document>
